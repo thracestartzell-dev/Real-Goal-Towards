@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GOAL TOWARDS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="GOAL TOWARDS">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Reenie+Beanie&family=Annie+Use+Your+Telescope&family=Permanent+Marker&family=Rock+Salt&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/notebook.css">
+<script>try{var p=localStorage.getItem('gt_pen');if(p)document.documentElement.dataset.pen=p}catch(e){}</script>
+</head>
+<body>
+
+<!-- Ink, graphite and stain textures. Applied with CSS filter:url(#…) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.8" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="graphite" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="1" seed="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="1" seed="5" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="gm"/>
+    <feComposite in="d" in2="gm" operator="in"/>
+  </filter>
+  <filter id="wash" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="13" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.4" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.5" result="gm"/>
+    <feComposite in="b" in2="gm" operator="in"/>
+  </filter>
+  <filter id="stain" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="21" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ============ THE COVER ============ -->
+<div id="bookIntro" class="book-intro" aria-label="Opening the GOAL TOWARDS notebook">
+  <div class="intro-book">
+    <div class="intro-page" aria-hidden="true"></div>
+    <div class="intro-cover">
+      <svg class="cover-art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="board" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="4" seed="3" result="t"/>
+            <feDiffuseLighting in="t" surfaceScale="1.6" lighting-color="#ffffff" result="l"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+            <feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+            <feComposite in="m" in2="SourceGraphic" operator="in"/>
+          </filter>
+          <filter id="leather" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4" seed="12" result="t"/>
+            <feDiffuseLighting in="t" surfaceScale="2.4" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+            <feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.25" k2="0" k3="0" k4="0" result="m"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7" result="tear"/>
+            <feDisplacementMap in="m" in2="tear" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="torn" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="15" result="t"/>
+            <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="spray" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="8" result="t"/>
+            <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation=".7"/>
+          </filter>
+          <filter id="coverGrain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="30" result="t"/>
+            <feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  .9 0 0 0 -.38"/>
+          </filter>
+          <radialGradient id="vig" cx="55%" cy="42%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+          <radialGradient id="lamp" cx="82%" cy="6%" r="60%"><stop offset="0" stop-color="#e0953f" stop-opacity=".22"/><stop offset="1" stop-color="#f3a24f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- the board -->
+        <rect width="400" height="700" fill="#14171d" filter="url(#board)"/>
+        <rect width="400" height="700" fill="#1b2c44" opacity=".35"/>
+        <rect width="400" height="700" fill="url(#lamp)"/>
+        <!-- old blue painter's-tape and paper layers underneath -->
+        <g filter="url(#torn)" opacity=".9">
+          <path d="M-20 455 L250 420 L262 520 L-20 560Z" fill="#e8e0cc"/>
+          <path d="M-20 470 L245 437" stroke="#2a2a2a" stroke-width="1" opacity=".35"/>
+          <path d="M-20 495 L248 462" stroke="#2a2a2a" stroke-width="1" opacity=".35"/>
+          <path d="M-20 520 L252 487" stroke="#2a2a2a" stroke-width="1" opacity=".35"/>
+          <path d="M-20 545 L256 512" stroke="#2a2a2a" stroke-width="1" opacity=".35"/>
+          <path d="M40 430 L46 552" stroke="#ae554e" stroke-width="1.5" opacity=".7"/>
+        </g>
+        <!-- red leather, torn -->
+        <path d="M-30 140 L430 70 L430 300 L-30 390Z" fill="#7b1c17" filter="url(#leather)"/>
+        <!-- spray paint: an amber X and a red slash with drips -->
+        <g filter="url(#spray)" fill="none" stroke-linecap="round">
+          <path d="M300 520 L372 610 M372 512 L296 620" stroke="#d9d2c0" stroke-width="11" opacity=".92"/>
+          <path d="M328 566 v40 M352 572 v26 M310 600 v18" stroke="#d9d2c0" stroke-width="3" opacity=".9"/>
+          <path d="M14 640 C80 610 150 650 230 612" stroke="#7d1a15" stroke-width="9" opacity=".9"/>
+          <path d="M70 628 v30 M120 634 v20 M188 622 v36" stroke="#7d1a15" stroke-width="2.6" opacity=".9"/>
+        </g>
+        <filter id="grime" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="44"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .04  0 0 0 0 .03  0 0 0 -2.2 1.25"/></filter>
+        <rect width="400" height="700" filter="url(#grime)" opacity=".75"/>
+        <g id="splat"><circle cx="334.5" cy="560.7" r="4.1" fill="#ddd6c4" opacity="0.91"/><circle cx="354.3" cy="574.8" r="1.0" fill="#f3e7cf" opacity="0.64"/><circle cx="282.3" cy="524.4" r="2.1" fill="#f3e7cf" opacity="0.73"/><circle cx="325.8" cy="583.7" r="3.6" fill="#f3e7cf" opacity="0.61"/><circle cx="325.7" cy="562.3" r="4.4" fill="#ddd6c4" opacity="0.59"/><circle cx="346.0" cy="537.3" r="1.6" fill="#ddd6c4" opacity="0.84"/><circle cx="292.1" cy="551.2" r="1.4" fill="#ddd6c4" opacity="0.80"/><circle cx="334.3" cy="554.9" r="2.7" fill="#ddd6c4" opacity="0.57"/><circle cx="330.6" cy="564.0" r="0.8" fill="#7d1a15" opacity="0.73"/><circle cx="338.1" cy="546.2" r="0.6" fill="#7d1a15" opacity="0.82"/><circle cx="328.1" cy="554.0" r="3.1" fill="#7d1a15" opacity="0.65"/><circle cx="316.1" cy="563.3" r="1.0" fill="#7d1a15" opacity="0.83"/><circle cx="335.9" cy="590.6" r="0.6" fill="#7d1a15" opacity="0.87"/><circle cx="279.7" cy="596.0" r="0.6" fill="#7d1a15" opacity="0.78"/><circle cx="327.8" cy="549.1" r="6.7" fill="#7d1a15" opacity="0.61"/><circle cx="359.6" cy="595.6" r="2.4" fill="#7d1a15" opacity="0.85"/><circle cx="300.1" cy="574.4" r="9.0" fill="#ddd6c4" opacity="0.59"/><circle cx="348.4" cy="565.6" r="0.6" fill="#ddd6c4" opacity="0.87"/><circle cx="297.7" cy="577.2" r="9.0" fill="#ddd6c4" opacity="0.94"/><circle cx="339.9" cy="548.2" r="0.6" fill="#ddd6c4" opacity="0.82"/><circle cx="324.0" cy="558.6" r="0.6" fill="#ddd6c4" opacity="0.73"/><circle cx="385.2" cy="543.5" r="3.7" fill="#ddd6c4" opacity="0.75"/><circle cx="360.3" cy="623.0" r="0.6" fill="#ddd6c4" opacity="0.79"/><circle cx="354.5" cy="595.0" r="2.5" fill="#ddd6c4" opacity="0.86"/><circle cx="294.8" cy="553.2" r="0.6" fill="#ddd6c4" opacity="0.90"/><circle cx="330.1" cy="559.9" r="1.1" fill="#cfc8b6" opacity="0.93"/><circle cx="343.1" cy="567.8" r="4.4" fill="#cfc8b6" opacity="0.60"/><circle cx="328.7" cy="560.2" r="2.5" fill="#cfc8b6" opacity="0.90"/><circle cx="319.4" cy="565.6" r="4.0" fill="#cfc8b6" opacity="0.67"/><circle cx="379.0" cy="558.5" r="1.8" fill="#cfc8b6" opacity="0.76"/><circle cx="334.2" cy="564.0" r="2.7" fill="#cfc8b6" opacity="0.64"/><circle cx="362.8" cy="575.7" r="1.8" fill="#cfc8b6" opacity="0.91"/><circle cx="347.1" cy="539.2" r="1.9" fill="#cfc8b6" opacity="0.60"/><circle cx="341.8" cy="554.9" r="2.6" fill="#cfc8b6" opacity="0.86"/><circle cx="332.4" cy="553.7" r="1.7" fill="#cfc8b6" opacity="0.74"/><circle cx="327.8" cy="543.1" r="3.4" fill="#cfc8b6" opacity="0.59"/><circle cx="294.9" cy="584.6" r="0.6" fill="#ddd6c4" opacity="0.61"/><circle cx="357.7" cy="622.3" r="1.1" fill="#ddd6c4" opacity="0.58"/><circle cx="334.0" cy="549.4" r="3.3" fill="#ddd6c4" opacity="0.56"/><circle cx="342.0" cy="568.0" r="4.3" fill="#ddd6c4" opacity="0.71"/><circle cx="272.8" cy="566.7" r="0.6" fill="#ddd6c4" opacity="0.66"/><circle cx="343.9" cy="495.8" r="1.1" fill="#ddd6c4" opacity="0.93"/><circle cx="390.5" cy="558.2" r="0.6" fill="#ddd6c4" opacity="0.94"/><circle cx="310.5" cy="549.4" r="1.4" fill="#ddd6c4" opacity="0.57"/><circle cx="261.6" cy="520.0" r="0.6" fill="#ddd6c4" opacity="0.58"/><circle cx="330.6" cy="561.3" r="2.8" fill="#ddd6c4" opacity="0.64"/><circle cx="347.1" cy="576.1" r="1.6" fill="#ddd6c4" opacity="0.72"/><circle cx="313.2" cy="550.3" r="1.3" fill="#ddd6c4" opacity="0.63"/><circle cx="329.4" cy="557.2" r="3.4" fill="#ddd6c4" opacity="0.68"/><circle cx="330.5" cy="519.5" r="0.6" fill="#ddd6c4" opacity="0.95"/><circle cx="355.1" cy="559.4" r="0.6" fill="#ddd6c4" opacity="0.90"/><circle cx="339.0" cy="551.4" r="1.4" fill="#cfc8b6" opacity="0.83"/><circle cx="285.1" cy="522.0" r="0.6" fill="#cfc8b6" opacity="0.67"/><circle cx="327.6" cy="556.0" r="8.6" fill="#ddd6c4" opacity="0.91"/><circle cx="329.1" cy="541.6" r="0.6" fill="#ddd6c4" opacity="0.82"/><circle cx="346.4" cy="538.2" r="1.2" fill="#ddd6c4" opacity="0.91"/><circle cx="378.1" cy="575.9" r="0.6" fill="#ddd6c4" opacity="0.60"/><circle cx="386.4" cy="552.8" r="0.6" fill="#ddd6c4" opacity="0.83"/><circle cx="260.9" cy="532.2" r="2.1" fill="#ddd6c4" opacity="0.88"/><circle cx="275.2" cy="528.8" r="0.6" fill="#7d1a15" opacity="0.70"/><circle cx="64.8" cy="246.5" r="0.6" fill="#ddd6c4" opacity="0.90"/><circle cx="40.8" cy="262.8" r="1.7" fill="#f3e7cf" opacity="0.90"/><circle cx="84.0" cy="246.4" r="0.6" fill="#f3e7cf" opacity="0.68"/><circle cx="114.7" cy="224.6" r="2.9" fill="#f3e7cf" opacity="0.87"/><circle cx="59.6" cy="253.5" r="6.3" fill="#f3e7cf" opacity="0.64"/><circle cx="66.0" cy="236.6" r="1.1" fill="#f3e7cf" opacity="0.87"/><circle cx="62.9" cy="270.2" r="0.7" fill="#f3e7cf" opacity="0.94"/><circle cx="59.4" cy="253.0" r="3.2" fill="#f3e7cf" opacity="0.94"/><circle cx="45.9" cy="246.7" r="6.2" fill="#7d1a15" opacity="0.57"/><circle cx="55.2" cy="246.7" r="1.3" fill="#7d1a15" opacity="0.72"/><circle cx="110.2" cy="245.0" r="0.6" fill="#ddd6c4" opacity="0.55"/><circle cx="100.0" cy="229.8" r="1.4" fill="#ddd6c4" opacity="0.85"/><circle cx="56.2" cy="243.1" r="3.4" fill="#ddd6c4" opacity="0.68"/><circle cx="65.2" cy="242.6" r="3.9" fill="#ddd6c4" opacity="0.67"/><circle cx="41.9" cy="261.7" r="0.6" fill="#ddd6c4" opacity="0.93"/><circle cx="53.3" cy="236.4" r="4.1" fill="#ddd6c4" opacity="0.67"/><circle cx="35.3" cy="242.3" r="1.0" fill="#ddd6c4" opacity="0.81"/><circle cx="59.9" cy="250.0" r="1.8" fill="#ddd6c4" opacity="0.74"/><circle cx="64.5" cy="246.8" r="0.6" fill="#ddd6c4" opacity="0.80"/><circle cx="50.6" cy="265.8" r="3.0" fill="#ddd6c4" opacity="0.82"/><circle cx="60.3" cy="252.2" r="0.9" fill="#ddd6c4" opacity="0.89"/><circle cx="66.0" cy="252.9" r="1.6" fill="#ddd6c4" opacity="0.63"/><circle cx="52.2" cy="227.8" r="1.9" fill="#ddd6c4" opacity="0.86"/><circle cx="60.2" cy="250.8" r="5.0" fill="#ddd6c4" opacity="0.74"/><circle cx="47.0" cy="245.1" r="0.6" fill="#ddd6c4" opacity="0.76"/><circle cx="52.6" cy="247.1" r="1.2" fill="#ddd6c4" opacity="0.73"/><circle cx="70.3" cy="226.3" r="4.2" fill="#ddd6c4" opacity="0.61"/><circle cx="73.4" cy="234.1" r="1.1" fill="#ddd6c4" opacity="0.89"/><circle cx="58.9" cy="256.2" r="0.8" fill="#ddd6c4" opacity="0.84"/><circle cx="63.5" cy="285.6" r="0.7" fill="#ddd6c4" opacity="0.58"/><circle cx="67.9" cy="260.9" r="0.7" fill="#ddd6c4" opacity="0.68"/><circle cx="48.1" cy="252.6" r="0.6" fill="#ddd6c4" opacity="0.71"/><circle cx="60.7" cy="244.1" r="6.5" fill="#ddd6c4" opacity="0.74"/><circle cx="61.9" cy="249.3" r="1.1" fill="#ddd6c4" opacity="0.91"/><circle cx="85.6" cy="207.2" r="2.8" fill="#ddd6c4" opacity="0.75"/><circle cx="58.2" cy="262.1" r="2.0" fill="#ddd6c4" opacity="0.82"/><circle cx="62.9" cy="240.7" r="7.8" fill="#ddd6c4" opacity="0.76"/><circle cx="109.7" cy="217.1" r="1.6" fill="#ddd6c4" opacity="0.58"/><circle cx="48.0" cy="255.8" r="0.9" fill="#ddd6c4" opacity="0.73"/><circle cx="52.3" cy="262.6" r="3.7" fill="#ddd6c4" opacity="0.93"/><circle cx="259.9" cy="124.6" r="2.4" fill="#ddd6c4" opacity="0.69"/><circle cx="258.5" cy="117.9" r="4.7" fill="#ddd6c4" opacity="0.85"/><circle cx="261.6" cy="119.5" r="0.6" fill="#ddd6c4" opacity="0.78"/><circle cx="261.0" cy="125.1" r="3.7" fill="#ddd6c4" opacity="0.62"/><circle cx="259.9" cy="119.9" r="5.3" fill="#ddd6c4" opacity="0.59"/><circle cx="273.1" cy="122.1" r="0.7" fill="#ddd6c4" opacity="0.93"/><circle cx="258.1" cy="121.4" r="3.6" fill="#ddd6c4" opacity="0.59"/><circle cx="261.5" cy="109.6" r="5.8" fill="#ddd6c4" opacity="0.60"/><circle cx="265.1" cy="119.5" r="1.7" fill="#ddd6c4" opacity="0.75"/><circle cx="246.8" cy="140.5" r="3.3" fill="#ddd6c4" opacity="0.59"/><circle cx="292.4" cy="111.8" r="2.2" fill="#ddd6c4" opacity="0.84"/><circle cx="297.3" cy="111.8" r="0.6" fill="#ddd6c4" opacity="0.77"/><circle cx="220.0" cy="124.2" r="0.6" fill="#ddd6c4" opacity="0.88"/><circle cx="274.7" cy="128.9" r="3.8" fill="#ddd6c4" opacity="0.74"/><circle cx="256.4" cy="117.0" r="5.9" fill="#f3e7cf" opacity="0.69"/><circle cx="259.8" cy="124.5" r="1.0" fill="#f3e7cf" opacity="0.90"/><circle cx="243.6" cy="114.0" r="0.6" fill="#f3e7cf" opacity="0.77"/><circle cx="260.1" cy="121.8" r="2.0" fill="#f3e7cf" opacity="0.73"/><circle cx="267.5" cy="120.8" r="0.9" fill="#f3e7cf" opacity="0.70"/><circle cx="235.0" cy="111.3" r="0.7" fill="#f3e7cf" opacity="0.77"/><circle cx="246.8" cy="137.8" r="0.6" fill="#f3e7cf" opacity="0.68"/><circle cx="259.7" cy="113.4" r="9.0" fill="#f3e7cf" opacity="0.63"/><circle cx="259.6" cy="114.0" r="4.4" fill="#f3e7cf" opacity="0.94"/><circle cx="277.6" cy="89.1" r="0.6" fill="#f3e7cf" opacity="0.67"/><circle cx="258.5" cy="114.4" r="0.6" fill="#f3e7cf" opacity="0.93"/></g>
+        <!-- scratches and scuffs -->
+        <g stroke="#e8dcc4" stroke-width=".7" opacity=".25" fill="none">
+          <path d="M30 60 l80 -14 M260 330 l90 30 M20 600 l50 -8 M330 120 l40 -50 M150 680 l120 -12"/>
+        </g>
+        <rect width="400" height="700" filter="url(#coverGrain)" opacity=".35"/>
+        <rect width="400" height="700" fill="url(#vig)"/>
+      </svg>
+      <div class="label"><small>property of —</small>me. vol. 01<small>if found, keep going.</small></div>
+      <div class="cv cv-tag swap-art" id="cvTag" data-slot="cov-tag"></div>
+      <div class="cv cv-crown swap-art" id="cvCrown" data-slot="cov-crown"></div>
+      <div class="cv cv-heart swap-art" id="cvHeart" data-slot="cov-heart"></div>
+      <div class="cv cv-mural swap-art" data-slot="cov-mural"><span class="tape"></span><img src="img/mural.jpg" alt="My Basquiat mural"></div>
+      <div class="cv cv-rule"><span class="staple s1"></span>RULE NO. 1 —<br>SHOW UP.<br><span class="x">EVEN WHEN IT'S UGLY.</span></div>
+      <div class="cv cv-xout"><span class="xo"><span>TOMORROW</span><span class="xslot"></span></span><span class="fix">today.</span></div>
+      <div class="cv cv-duel swap-art" data-slot="cov-duel"><span class="staple s2"></span><span class="staple s3"></span><div id="cvDuel"></div></div>
+      <div class="ttl" id="cvTitle" aria-label="GOAL TOWARDS"></div>
+      
+      <div class="tag2">every day is a page.</div>
+      <div id="coverDoodles" aria-hidden="true"></div>
+    </div>
+  </div>
+  <button id="skipIntro" class="intro-skip" type="button">skip ↗</button>
+</div>
+
+<!-- ============ THE NOTEBOOK ============ -->
+<div class="shell">
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="washi washi-a" aria-hidden="true"></span><span class="washi washi-b" aria-hidden="true"></span>
+  <span class="hdr-heart swap-art sym" id="hdrHeart" data-slot="sym-heart" aria-hidden="true"></span>
+
+  <header class="top">
+    <div class="brand-wrap">
+      <div class="brand marker inked" data-hand="1.3">GOAL TOWARDS</div>
+      <span class="slot-static" id="brandUl"></span>
+      <div class="swap-art vol pencil" data-hand data-text-key="txt-vol" data-slot="txt-vol"="0.8">vol. 01 — notes to self</div>
+    </div>
+    <div class="top-links"><button class="backpages pencil" onclick="showPage('settings')" aria-label="Settings — the back pages"><span data-hand>back pages ↗</span></button><button class="arrange-btn pencil" onclick="arrangeOn()" aria-label="Arrange this page"><span data-hand>arrange ✎</span></button></div>
+  </header>
+
+  <main class="main">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="page active" id="home">
+    <div class="pgno pencil" data-hand>p. 1</div>
+    <p class="date-line inked" id="todayDate" data-hand></p>
+    <p class="backup-nudge red" id="backupNudge" hidden></p>
+    <span class="mdoodle swap-art sym" data-doodle="crown" data-slot="sym-crown-home" style="top:520px"></span>
+
+    <div class="philosophy inked">
+      <span data-hand>Is what I'm doing today bringing me</span>
+      <span class="u blue"><span data-hand>closer to</span><span id="ulCloser"></span></span>
+      <span data-hand>— or further from —</span> <span class="hl-y"><span data-hand>the man I want to become?</span></span>
+    </div>
+    <div class="hero-quote inked">
+      <p class="hq blue swap-art" data-hand data-text-key="txt-hero" data-slot="txt-hero">“To my hero — that’s who I chase… my hero’s always 10 years away.”</p>
+      <p class="hq-by pencil swap-art" data-hand data-text-key="txt-hero-by" data-slot="txt-hero-by">— Matthew McConaughey, 2014</p>
+    </div>
+
+    <div class="lvl-area">
+      <figure class="ligne-side swap-art" data-slot="art-ligne">
+        <img src="img/basquiat-laligne.png" alt="Continuous-line portrait of Jean-Michel Basquiat with a gold crown">
+        <figcaption class="pencil">"Basquiat — la ligne" · Anthodraw · CC BY-SA 4.0</figcaption>
+      </figure>
+      <div class="level-block inked">
+        <div class="lvl-line">
+          <span class="lvl-word marker" data-hand="1.3">level</span>
+          <span class="lvl-num marker"><span id="homeLevel" data-hand="1.2"></span><span class="slot" id="levelLoop"></span></span>
+        </div>
+        <div class="pts-line"><span data-hand>effort so far:</span> <b id="homePoints" data-hand></b> <span data-hand>pts</span></div>
+        <div class="bar-slot" id="homeBar"></div>
+        <div class="next-line pencil" id="homeNext" data-hand></div>
+      </div>
+    </div>
+
+    <h2 class="hd inked"><span class="hl-y"><span data-hand>what I'm working on —</span></span><span id="ulGoals"></span></h2>
+    <div class="ill-wrap"><ul class="goals inked" id="homeGoals"></ul></div>
+    <button class="pencil-link" onclick="openHabitEditor()"><span data-hand>+ add a habit</span></button>
+
+    <div class="ticket-row"><div class="ticket-slot" id="ticketSlot"></div><div class="tape-in" data-slot="home1"></div></div>
+    <div class="divider-scape flat"><div class="ill-slot swap-art" data-ill="flatirons" data-slot="art-flatirons"></div></div>
+
+    <h2 class="hd inked"><span data-hand>this week, honestly —</span><span id="ulWeek"></span></h2>
+    <div class="week-flow"><div class="ill-slot ill-float swap-art" data-ill="skull" data-slot="art-skull"></div><div class="week inked" id="homeWeek"></div></div>
+
+    <div class="scrap-wrap">
+      <div class="ticket" id="ticket" aria-label="streak ticket"><div class="t-l"><span>ADMIT ONE</span></div><div class="t-r"><b id="ticketNum">0</b><span id="ticketTxt">days in a row</span><small id="ticketNo">no. 0000</small></div></div>
+      <span class="coffee" style="right:-50px;top:-30px"></span>
+      <span class="ill-slot angel-slot swap-art" data-ill="angel" data-slot="art-angel"></span>
+      <span class="ill-slot jacket-slot swap-art" data-ill="jacket" data-slot="art-jacket"></span>
+    </div>
+
+    <div class="divider-scape city"><div class="scape-slot swap-art" data-scape="chicago" data-slot="art-city"></div></div>
+
+    <div class="tape-in" data-slot="home2"></div>
+    <div class="contents ill-wrap">
+      <h2 class="hd inked"><span data-hand>contents</span><span id="ulContents"></span></h2>
+      <ul class="toc inked" id="toc"></ul>
+    </div>
+
+    <!-- values the original engine still writes to -->
+    <div hidden><span id="quoteDate"></span><span id="homeQuote"></span><span id="homeAuthor"></span><span id="xpBar"></span><span id="xpText"></span></div>
+  </section>
+
+  <!-- ===================== TODAY ===================== -->
+  <section class="page" id="today">
+    <div class="pgno pencil" data-hand>p. 2</div>
+    <div class="day-head inked">
+      <span class="hl-y hl-big"><span class="dow marker" id="tDow" data-hand="1.4"></span></span><br>
+      <span class="dmy"><span id="tDate" data-hand></span><span id="ulDate"></span></span>
+    </div>
+
+    <div class="tag-slot today-tag swap-art sym" id="todayTag" data-slot="sym-tag-today"></div>
+    <span class="dow-crown swap-art sym" id="dowCrown" data-slot="sym-crown-today"></span>
+    <div class="swap-art remember pencil" data-hand data-text-key="txt-remember" data-slot="txt-remember">something to remember ↓</div>
+    <span class="elem swap-art sym" data-slot="sym-air" data-doodle-el="air" style="top:330px"></span>
+    <blockquote class="quote-block inked">
+      <span class="qmark" aria-hidden="true">“</span>
+      <p class="qt" id="todayQuote" data-hand></p>
+      <p class="qa pencil" id="todayAuthor" data-hand></p>
+      </blockquote>
+    <div class="collage-row">
+      <figure class="eagle-fig swap-art" data-slot="art-eagle"><img src="img/eagle-sketch.png" alt="Pen sketch of a bald eagle on a bare branch, from my own photo"></figure>
+      <div class="sticky" id="sticky"><span class="staple s6"></span><div class="st-h">DO THIS FIRST →</div><div class="st-b" id="stickyBody"></div></div>
+    </div>
+
+    <div class="list-head">
+      <h2 class="hd inked"><span data-hand>today I will —</span><span id="ulToday"></span></h2>
+      <span class="count pencil" id="dayCompletion" data-hand></span>
+    </div>
+    <div id="dayTitle" hidden></div>
+    <div class="checklist inked" id="taskList"></div>
+    <div class="today-extras inked" id="todayExtras"></div>
+    <button class="pencil-link" onclick="openHabitEditor()"><span data-hand>+ write in a new habit</span></button>
+
+
+    <h2 class="hd inked"><span data-hand>effort today</span><span id="ulEffort"></span></h2>
+    <div class="ill-wrap"><span class="ill-slot ill-margin swap-art" data-ill="lighter" data-slot="art-lighter" style="top:-80px;width:64px"></span><div class="effort-flow"><div class="dancers swap-art" id="dancers" data-slot="art-dancers" aria-hidden="true"></div><div class="effort inked" id="effortSummary"></div></div></div>
+
+    <h2 class="hd inked" style="display:block"><span data-hand>Did today bring me closer to the man I want to become?</span></h2>
+    <div class="eye-wrap"><div class="ill-slot ill-eye swap-art" data-ill="eye" data-slot="art-eye"></div><span class="eye-arrow" id="eyeArrow"></span><span class="swap-art eye-note pencil" data-hand data-text-key="txt-eye" data-slot="txt-eye">be honest. circle one.</span></div>
+    <div class="compass inked" id="compass" role="group" aria-label="Today's direction"></div>
+    <div class="writing" id="reflWrap">
+      <label for="dailyReflection" class="vh">Daily reflection</label>
+      <textarea id="dailyReflection" placeholder="a few honest lines…" oninput="saveReflection()"></textarea>
+      <div class="ink-layer inked" id="reflInk" aria-hidden="true"></div>
+    </div>
+    <div class="saved-note pencil" id="reflSaved" data-hand>written in pen — kept on this device.</div>
+    <div class="tape-in" data-slot="today1"></div>
+  </section>
+
+  <!-- ===================== TRACKER ===================== -->
+  <section class="page" id="tracker">
+    <div class="pgno pencil" data-hand>p. 3</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow0" data-slot="txt-eyebrow0">the monthly ledger</div>
+    <div class="bolt-slot" id="boltSlot"></div>
+    <h1 class="page-title inked" data-hand="1.3">The Tracker.</h1>
+    <span class="elem swap-art sym" data-slot="sym-earth" data-doodle-el="earth" style="top:150px"></span>
+    <p class="page-intro inked" data-hand>Tap a square to scribble it in.</p>
+    <div class="row between" style="margin-bottom:10px"><button class="outline" onclick="shiftMonth(-1)" aria-label="Previous month">←</button><strong id="monthName" style="font-weight:400"></strong><button class="outline" onclick="shiftMonth(1)" aria-label="Next month">→</button></div>
+    <div class="gridwrap inked" id="gridWrap"></div>
+    <div class="space"></div>
+    <button class="pencil-link" onclick="openHabitEditor()"><span data-hand>+ add a custom habit</span></button>
+  </section>
+
+  <!-- ===================== TRAINING ===================== -->
+  <section class="page" id="training">
+    <div class="pgno pencil" data-hand>p. 4</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow1" data-slot="txt-eyebrow1">the weekly program</div>
+    <h1 class="page-title inked" data-hand="1.3">Training.</h1>
+    <div class="train-sil" id="trainSil" aria-hidden="true"></div>
+    <div id="trainHost"></div>
+  </section>
+
+  <!-- ===================== SKILL OF THE MONTH ===================== -->
+  <section class="page" id="skills">
+    <div class="pgno pencil" data-hand>p. 5</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow2" data-slot="txt-eyebrow2">one new skill a month</div>
+    <h1 class="page-title inked" data-hand="1.3">Skill of the month.</h1>
+    <div class="skill-deco" id="skillDeco" aria-hidden="true"></div>
+    <div id="skillHost" class="inked-off"></div>
+  </section>
+
+
+  <!-- ===================== PROGRESS ===================== -->
+  <section class="page" id="progress">
+    <div class="pgno pencil" data-hand>p. 6</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow3" data-slot="txt-eyebrow3">personal archive</div>
+    <h1 class="page-title inked" data-hand="1.3">The long game.</h1>
+    <span class="elem swap-art sym" data-slot="sym-fire" data-doodle-el="fire" style="top:120px"></span>
+
+    <div class="pg-record">
+      <div class="metrics inked" id="metrics"></div>
+      <span class="ill-slot kicker-slot swap-art" data-ill="kicker" data-slot="art-kicker"></span>
+    </div>
+
+    <h2 class="hd inked"><span data-hand>effort, week by week</span></h2>
+    <div class="pg-chart inked" id="pgChart"></div>
+
+    <div class="pg-city"><div class="ill-slot swap-art" data-ill="chicagoRiver" data-slot="art-chicago"></div></div>
+
+    <h2 class="hd inked"><span data-hand>levels earned</span></h2>
+    <div class="pg-levels inked" id="milestones"></div>
+
+    <figure class="moon-ink swap-art" data-slot="art-moon"><img src="img/moon-ink.png" alt="Pen-and-ink sketch of the Apollo 17 astronaut, flag and lunar rover on the Moon"></figure>
+    <div class="tape-in" data-slot="progress1"></div>
+  </section>
+
+  <!-- ===================== JOURNAL ===================== -->
+  <section class="page" id="journal">
+    <div class="pgno pencil" data-hand>p. 7</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow4" data-slot="txt-eyebrow4">the personal journal</div>
+    <h1 class="page-title inked" data-hand="1.3">Reflections.</h1>
+    <span class="elem swap-art sym" data-slot="sym-water" data-doodle-el="water" style="top:120px"></span>
+    <div class="scrapbook-cover"><div class="psyche-mini" id="psycheMini"></div><div class="stamp">the scrapbook / private archive</div><h2 data-hand>Keep the evidence.</h2></div>
+    <div class="tape-in" data-slot="journal1"></div>
+    <div class="field"><label for="entryPhoto">tape in a photo (optional)</label><input type="file" id="entryPhoto" accept="image/*"></div>
+    <p class="photo-hint">Photos are resized and stored on this device. Export backups regularly.</p>
+    <div class="scape-slot fan-slot swap-art" data-scape="fan" data-slot="art-fan"></div>
+    <div class="field"><label for="entryText">write a new entry</label><textarea id="entryText" placeholder="what did I learn about myself today?"></textarea></div>
+    <button class="action" onclick="addEntry()">file this entry</button>
+    <div class="sectionhead"><h2 data-hand>past pages</h2></div>
+    <div id="entries" class="inked"></div>
+  </section>
+
+  <!-- ===================== QUOTES ===================== -->
+  <section class="page" id="inspiration">
+    <div class="pgno pencil" data-hand>p. 8</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow5" data-slot="txt-eyebrow5">words to live by</div>
+    <h1 class="page-title inked" data-hand="1.3">The quote bank.</h1>
+    <div class="psyche-slot swap-art" id="psycheSlot" data-slot="art-psyche"></div>
+    <div class="paper inked"><div class="eyebrow">today's page</div><div class="quote" id="inspireQuote"></div><div class="author" id="inspireAuthor"></div></div>
+    <div class="sectionhead"><h2 data-hand>add my own</h2></div>
+    <div class="field"><label for="newQuote">quote</label><textarea id="newQuote" placeholder="words worth remembering…"></textarea></div>
+    <div class="field"><label for="newAuthor">author / source</label><input id="newAuthor" placeholder="name or personal note"></div>
+    <button class="action" onclick="addQuote()">add to my quote bank</button>
+    <div class="sectionhead"><h2 data-hand>my collection</h2></div>
+    <div id="quotesList" class="inked"></div>
+  </section>
+
+  <!-- ===================== WEEKLY REVIEW ===================== -->
+  <section class="page" id="coach">
+    <div class="pgno pencil" data-hand>p. 9</div>
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow6" data-slot="txt-eyebrow6">the sunday review</div>
+    <h1 class="page-title inked" data-hand="1.3">Take inventory.</h1>
+    <div class="metrics inked" id="reviewMetrics"></div>
+    <div class="sectionhead"><h2 data-hand>what the record says</h2></div>
+    <div class="paper inked" id="reviewText"></div>
+    <div class="space"></div>
+    <button class="outline" onclick="copyReview()">copy report for AI coaching ↗</button>
+    <p class="tiny" style="margin-top:12px">Rule-based insights, no subscription or API key. Paste the copied report into any AI chat for deeper coaching.</p>
+  </section>
+
+  <!-- ===================== BACK PAGES ===================== -->
+  <section class="page" id="settings">
+    <div class="swap-art eyebrow pencil" data-hand data-text-key="txt-eyebrow7" data-slot="txt-eyebrow7">the back pages</div>
+    <h1 class="page-title inked" data-hand="1.3">My system.</h1>
+    <div class="sectionhead"><h2 data-hand>the cover</h2></div>
+    <p class="tiny">Move, resize, tilt, hide or swap anything on the cover, add your own pictures, or change the whole background.</p>
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0"><button class="action" onclick="editCover()">edit the cover</button><button class="outline" onclick="previewCover()">play the opening</button><button class="outline" onclick="GTTapes.open('cover-bg')">change the background</button><button class="outline" onclick="coverReset()">reset cover</button></div>
+    <p class="tiny">Every page works the same way: tap <b>arrange ✎</b> at the top of any page.</p>
+    <p class="tiny" style="margin-top:8px"><button class="link" onclick="showPerfectDay()">play the perfect-day crown</button></p>
+    <div class="sectionhead"><h2 data-hand>my symbol bank</h2><label class="action" style="cursor:pointer">+ add symbols <input type="file" accept="image/*" multiple hidden onchange="bankAddFiles(this)"></label></div>
+    <p class="tiny">Drawings, icons and cut-outs you want on hand. When you swap a symbol, they're one tap away. Select several at once.</p>
+    <div class="bank-host" id="bankHost"></div>
+    <div class="sectionhead"><h2 data-hand>my handwriting</h2></div>
+    <p class="tiny">Pick the pen that looks most like you. Every page changes with it.</p>
+    <div class="pen-picker" id="penPicker">
+      <button data-pen="felt" class="s1">felt-tip pen</button>
+      <button data-pen="ballpoint" class="s2">scratchy ballpoint</button>
+      <button data-pen="print" class="s3">neat print</button>
+    </div>
+    <div class="sectionhead"><h2 data-hand>my habits</h2><button class="action" onclick="openHabitEditor()">+ new</button></div>
+    <div id="manageHabits"></div>
+    <hr class="divider">
+    <div class="sectionhead"><h2 data-hand>keep my records safe</h2></div>
+    <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="outline" onclick="exportData()">export backup ↓</button><label class="outline" style="cursor:pointer">import backup <input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div>
+    <p class="backup-line pencil" id="backupLine"></p>
+    <div class="sectionhead"><h2 data-hand>start the count over</h2></div>
+    <p class="tiny">Sets points, level, streak and every check-off back to zero. Keeps your habits, plan, journal, quotes, pictures and layout.</p>
+    <button class="outline reset-btn" onclick="resetProgress()">reset progress &amp; points</button>
+    <p class="tiny" style="margin-top:12px">Everything lives in this browser's storage. Export a backup now and then — especially before clearing browser data or changing phones.</p>
+  </section>
+
+  </main>
+</div>
+
+<nav class="nav" aria-label="Notebook sections">
+  <button data-page="home" class="active" onclick="showPage('home')"><span class="tape-label" data-hand="1.2">home</span></button>
+  <button data-page="today" onclick="showPage('today')"><span class="tape-label" data-hand="1.2">today</span></button>
+  <button data-page="tracker" onclick="showPage('tracker')"><span class="tape-label" data-hand="1.2">tracker</span></button>
+  <button data-page="training" onclick="showPage('training')"><span class="tape-label" data-hand="1.2">train</span></button>
+  <button data-page="skills" onclick="showPage('skills')"><span class="tape-label" data-hand="1.2">skills</span></button>
+  <button data-page="progress" onclick="showPage('progress')"><span class="tape-label" data-hand="1.2">progress</span></button>
+  <button data-page="journal" onclick="showPage('journal')"><span class="tape-label" data-hand="1.2">journal</span></button>
+</nav>
+
+<!-- habit editor -->
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <div class="row between"><h3 id="modalTitle">New habit</h3><button class="close" onclick="closeModal()" aria-label="Close">×</button></div>
+    <div class="field"><label for="habitName">the habit</label><input id="habitName" placeholder="e.g. study for 45 minutes"></div>
+    <div class="field"><label for="habitEffort">how hard is it? (1–5)</label>
+      <select id="habitEffort"><option value="1">1 — small (5 pts)</option><option value="2">2 — light (10 pts)</option><option value="3" selected>3 — moderate (20 pts)</option><option value="4">4 — hard (35 pts)</option><option value="5">5 — major (50 pts)</option></select></div>
+    <div class="field"><label>repeat on</label><div class="chips" id="daysChips"></div></div>
+    <div class="row between"><button class="outline hidden" id="deleteHabit" onclick="deleteEditingHabit()">delete</button><span></span><button class="action" onclick="saveHabit()">save habit</button></div>
+  </div>
+</div>
+
+<!-- tape something in -->
+<input type="file" id="tapeFile" accept="image/*" hidden>
+<div class="modal hidden" id="tapeModal" role="dialog" aria-modal="true" aria-labelledby="tapeTitle">
+  <div class="dialog">
+    <div class="row between"><h3 id="tapeTitle">Taped in.</h3><button class="close" onclick="closeTape()" aria-label="Close">×</button></div>
+    <div class="tape-preview" id="tapePreview"></div>
+    <div class="field"><label>how should it sit on the page?</label><div class="chips" id="tapeStyles"></div></div>
+    <div class="field"><label for="tapeSize">size</label><input type="range" id="tapeSize" min="30" max="100" step="1"></div>
+    <div class="field"><label for="tapeTilt">tilt</label><input type="range" id="tapeTilt" min="-12" max="12" step="1"></div>
+    <div class="row between"><button class="outline" id="tapeRemove" onclick="removeTape()">peel it off</button><button class="outline" onclick="(function(){const id=window.__tapeEditing;closeTape();GTBank.choose(id)})()">from my bank</button><button class="outline" onclick="replaceTape()">swap image</button><button class="action" onclick="closeTape()">done</button></div>
+  </div>
+</div>
+
+<!-- symbol bank chooser -->
+<div class="modal hidden" id="bankModal" role="dialog" aria-modal="true" aria-labelledby="bankTitle">
+  <div class="dialog">
+    <div class="row between"><h3 id="bankTitle">Pick a symbol.</h3><button class="close" onclick="bankClose()" aria-label="Close">×</button></div>
+    <div id="bankGrid"></div>
+    <div class="row between" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+      <label class="outline" style="cursor:pointer">+ add to my bank <input type="file" accept="image/*" multiple hidden onchange="bankAddFiles(this)"></label>
+      <button class="outline" onclick="bankUpload()">use a one-off image</button>
+    </div>
+  </div>
+</div>
+
+<!-- effort recorder -->
+<div class="modal hidden" id="effortModal" role="dialog" aria-modal="true" aria-labelledby="effortTitle">
+  <div class="dialog">
+    <div class="row between"><h3 id="effortTitle">Record the effort.</h3><button class="close" onclick="closeEffort()" aria-label="Close">×</button></div>
+    <p id="effortName" class="page-intro"></p>
+    <div class="field"><label>how did it actually feel?</label><div class="chips" id="effortChips"></div></div>
+    <button class="action" onclick="completeEffort()">tick it off ✓</button>
+  </div>
+</div>
+
+<script src="js/store.js" data-load="core.js core-photos.js core-cover.js hand.js stickers.js sketches.js pages.js features.js tapes.js progress.js care.js edit.js bank.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+PUT GOAL TOWARDS ON YOUR IPHONE  (free, about 15 minutes)
+=========================================================
+
+Why these steps: an iPhone can only install a web app from a web address. GitHub Pages gives you one for free.
+Only the app goes online. Your habits, journal and photos stay on your phone.
+Heads-up: the app's files (including the pictures built into it: la ligne, your eagle, mural and heart)
+will be viewable by anyone who has the address.
+
+A. PUT THE APP ONLINE (on your laptop)
+ 1. Go to github.com and create a free account.
+ 2. Top right "+" → "New repository". Name it:  goal-towards
+    Leave it Public. Click "Create repository".
+ 3. On the new page, click the link "uploading an existing file".
+ 4. Open your goal-towards-v35 folder. Select EVERYTHING inside it (the files AND the css, js and img
+    folders) and drag it onto the GitHub page. Wait until every file is listed.
+    (Drag the contents, not the goal-towards-v35 folder itself.)
+ 5. Click the green "Commit changes".
+ 6. Click "Settings" (top of the repository) → "Pages" (left side).
+    Under "Build and deployment": Source = "Deploy from a branch", Branch = "main", folder "/ (root)" → Save.
+ 7. Wait 1–2 minutes and refresh. It will say:  Your site is live at  https://YOUR-NAME.github.io/goal-towards/
+    Open that address on your laptop once to check it works.
+
+B. SAVE YOUR DATA FROM THE LAPTOP
+ 8. In the notebook on your laptop: back pages → "export backup". A file named
+    goal-towards-backup-<date>.json lands in Downloads.
+ 9. Email it to yourself (or put it in iCloud Drive / OneDrive).
+10. On the iPhone, open that email, tap the file → Share → "Save to Files".
+
+C. INSTALL ON THE IPHONE
+11. Open Safari (it must be Safari) and go to  https://YOUR-NAME.github.io/goal-towards/
+12. Tap Share (square with the arrow) → "Add to Home Screen" → Add.
+13. Open GOAL TOWARDS from the home screen icon (not from Safari — the home screen app keeps its own,
+    separate notebook). Let it load once while you're online; after that it works offline, fonts included.
+14. In the app: back pages → "import backup" → Browse → pick the file you saved → confirm.
+
+FROM THEN ON
+- Use the phone as your main notebook. The laptop and phone don't sync; move data with export/import.
+- Back up monthly (the app reminds you): back pages → export backup → Save to Files.
+- Getting a new version later: upload the changed files to the same GitHub repository
+  (Add file → Upload files, replace them). The app updates itself the next time it's opened online;
+  if you don't see it, close the app fully and open it again.

@@ -230,6 +230,7 @@
       <span class="qmark" aria-hidden="true">“</span>
       <p class="qt" id="todayQuote" data-hand></p>
       <p class="qa pencil" id="todayAuthor" data-hand></p>
+      <div class="q-links"><button class="pencil-link" onclick="openQuoteAdd()"><span data-hand>+ save a quote</span></button><button class="pencil-link" onclick="showPage('inspiration')"><span data-hand>my quote bank →</span></button></div>
       </blockquote>
     <div class="collage-row">
       <figure class="eagle-fig swap-art" data-slot="art-eagle"><img src="img/eagle-sketch.png" alt="Pen sketch of a bald eagle on a bare branch, from my own photo"></figure>
@@ -342,11 +343,9 @@
     <h1 class="page-title inked" data-hand="1.3">The quote bank.</h1>
     <div class="psyche-slot swap-art" id="psycheSlot" data-slot="art-psyche"></div>
     <div class="paper inked"><div class="eyebrow">today's page</div><div class="quote" id="inspireQuote"></div><div class="author" id="inspireAuthor"></div></div>
-    <div class="sectionhead"><h2 data-hand>add my own</h2></div>
-    <div class="field"><label for="newQuote">quote</label><textarea id="newQuote" placeholder="words worth remembering…"></textarea></div>
-    <div class="field"><label for="newAuthor">author / source</label><input id="newAuthor" placeholder="name or personal note"></div>
-    <button class="action" onclick="addQuote()">add to my quote bank</button>
-    <div class="sectionhead"><h2 data-hand>my collection</h2></div>
+    <button class="action q-add-big" onclick="openQuoteAdd()">+ add a quote</button>
+    <p class="tiny">Every quote here takes a turn as the quote of the day on Today — a new one each morning. Tap "use today" to put one up right now.</p>
+    <div class="sectionhead"><h2 data-hand>my collection</h2><span class="tiny" id="quoteCount"></span></div>
     <div id="quotesList" class="inked"></div>
   </section>
 
@@ -372,8 +371,8 @@
     <div class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0"><button class="action" onclick="editCover()">edit the cover</button><button class="outline" onclick="previewCover()">play the opening</button><button class="outline" onclick="GTTapes.open('cover-bg')">change the background</button><button class="outline" onclick="coverReset()">reset cover</button></div>
     <p class="tiny">Every page works the same way: tap <b>arrange ✎</b> at the top of any page.</p>
     <p class="tiny" style="margin-top:8px"><button class="link" onclick="showPerfectDay()">play the perfect-day crown</button></p>
-    <div class="sectionhead"><h2 data-hand>my symbol bank</h2><label class="action" style="cursor:pointer">+ add symbols <input type="file" accept="image/*" multiple hidden onchange="bankAddFiles(this)"></label></div>
-    <p class="tiny">Drawings, icons and cut-outs you want on hand. When you swap a symbol, they're one tap away. Select several at once.</p>
+    <div class="sectionhead"><h2 data-hand>my image bank</h2><label class="action" style="cursor:pointer">+ add images <input type="file" accept="image/*" multiple hidden onchange="bankAddFiles(this)"></label></div>
+    <p class="tiny">Symbols, drawings and photos you want on hand. Whenever you swap a symbol, fill a tape-in spot or change a picture, they're one tap away. Select several at once.</p>
     <div class="bank-host" id="bankHost"></div>
     <div class="sectionhead"><h2 data-hand>my handwriting</h2></div>
     <p class="tiny">Pick the pen that looks most like you. Every page changes with it.</p>
@@ -428,19 +427,30 @@
     <div class="field"><label>how should it sit on the page?</label><div class="chips" id="tapeStyles"></div></div>
     <div class="field"><label for="tapeSize">size</label><input type="range" id="tapeSize" min="30" max="100" step="1"></div>
     <div class="field"><label for="tapeTilt">tilt</label><input type="range" id="tapeTilt" min="-12" max="12" step="1"></div>
-    <div class="row between"><button class="outline" id="tapeRemove" onclick="removeTape()">peel it off</button><button class="outline" onclick="(function(){const id=window.__tapeEditing;closeTape();GTBank.choose(id)})()">from my bank</button><button class="outline" onclick="replaceTape()">swap image</button><button class="action" onclick="closeTape()">done</button></div>
+    <div class="row between"><button class="outline" id="tapeRemove" onclick="removeTape()">peel it off</button><button class="outline" onclick="(function(){const id=window.__tapeEditing;closeTape();GTBank.choose(id)})()">from my bank</button><button class="outline" onclick="bankSaveCurrent()">save to my bank</button><button class="outline" onclick="replaceTape()">swap image</button><button class="action" onclick="closeTape()">done</button></div>
   </div>
 </div>
 
 <!-- symbol bank chooser -->
 <div class="modal hidden" id="bankModal" role="dialog" aria-modal="true" aria-labelledby="bankTitle">
   <div class="dialog">
-    <div class="row between"><h3 id="bankTitle">Pick a symbol.</h3><button class="close" onclick="bankClose()" aria-label="Close">×</button></div>
+    <div class="row between"><h3 id="bankTitle">Pick an image.</h3><button class="close" onclick="bankClose()" aria-label="Close">×</button></div>
     <div id="bankGrid"></div>
     <div class="row between" style="flex-wrap:wrap;gap:8px;margin-top:10px">
       <label class="outline" style="cursor:pointer">+ add to my bank <input type="file" accept="image/*" multiple hidden onchange="bankAddFiles(this)"></label>
-      <button class="outline" onclick="bankUpload()">use a one-off image</button>
+      <button class="action" onclick="bankUpload()">choose from my photos</button>
     </div>
+  </div>
+</div>
+
+<!-- add a quote -->
+<div class="modal hidden" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+  <div class="dialog">
+    <div class="row between"><h3 id="quoteTitle">Save a quote.</h3><button class="close" onclick="closeQuoteAdd()" aria-label="Close">×</button></div>
+    <div class="field"><label for="newQuote">the words</label><textarea id="newQuote" placeholder="words worth remembering…"></textarea></div>
+    <div class="field"><label for="newAuthor">who said it</label><input id="newAuthor" placeholder="name, or leave blank for a note to self"></div>
+    <label class="tiny q-today"><input type="checkbox" id="newQuoteToday"> make it today's quote</label>
+    <div class="row between" style="margin-top:10px"><span></span><button class="action" onclick="saveQuoteAdd()">save to my quote bank</button></div>
   </div>
 </div>
 

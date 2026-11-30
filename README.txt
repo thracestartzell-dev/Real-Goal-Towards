@@ -1,9 +1,9 @@
-GOAL TOWARDS — V36
+GOAL TOWARDS — V37
 ==================
 
 OPEN IT ON YOUR LAPTOP
 1. Right-click the ZIP → Extract All → Extract.
-2. Open the folder "goal-towards-v36" and double-click index.html (Edge or Chrome).
+2. Open the folder "goal-towards-v37" and double-click index.html (Edge or Chrome).
    Your notebook from V34 moves over to the new storage by itself the first time.
    (After that, older versions in the same browser will open empty — use V35 from now on.)
 
@@ -30,6 +30,15 @@ WHAT'S IN THE FOLDER
   js/edit.js             arrange mode (move / resize / hide / add) and cover editing
   js/care.js             perfect-day crown + backup reminders
 
+V37
+- Image bank (was "symbol bank") works everywhere: tape-in spots, drawings and photos open the same
+  "Pick an image" sheet — your bank, the notebook's doodles, or "choose from my photos".
+  Any picture's editor has "save to my bank". Bank keeps images up to 800 px now.
+- Symbols can go much bigger: the size slider goes to 320% for symbols and cover pieces.
+- Quotes: "+ save a quote" and "my quote bank →" right under the quote of the day on Today.
+  The quote bank lists newest first, with "use today" and "remove". Tick "make it today's quote" when saving.
+  The quote (and date) now roll over at midnight even if the app stays open.
+
 V36
 - Back pages → "reset progress & points": zero points, level, streak and all check-offs
   (offers to save a backup first). Habits, plan, journal, quotes, pictures and layout are kept.
@@ -49,7 +58,7 @@ GOAL TOWARDS — V34
 
 HOW TO OPEN IT (Windows)
 1. Right-click the ZIP, choose "Extract All…", then "Extract".
-2. Open the folder "goal-towards-v36" and double-click index.html (Edge or Chrome).
+2. Open the folder "goal-towards-v37" and double-click index.html (Edge or Chrome).
 3. Be online the first time so the handwriting, marker and typewriter fonts download.
 
 YOUR DATA

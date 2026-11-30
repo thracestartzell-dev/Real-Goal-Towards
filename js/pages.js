@@ -274,6 +274,37 @@
   };
 
   (function moveTicket() { const t = $('ticket'), s = $('ticketSlot'); if (t && s && t.parentNode !== s) s.appendChild(t); })();
+  /* ---------- quotes ---------- */
+  const baseQuote = window.quoteOfDay;
+  window.quoteOfDay = function () {
+    const pin = state.quotePin;
+    if (pin && pin.date === today() && pin.text) return pin;
+    return baseQuote();
+  };
+  window.openQuoteAdd = function () { $('newQuote').value = ''; $('newAuthor').value = ''; $('newQuoteToday').checked = false; $('quoteModal').classList.remove('hidden'); setTimeout(() => $('newQuote').focus(), 50); };
+  window.closeQuoteAdd = function () { $('quoteModal').classList.add('hidden'); };
+  window.saveQuoteAdd = function () {
+    const text = $('newQuote').value.trim(); if (!text) { $('newQuote').focus(); return; }
+    const q = { text, author: $('newAuthor').value.trim() || 'note to self' };
+    state.quotes.push(q);
+    if ($('newQuoteToday').checked) state.quotePin = Object.assign({ date: today() }, q);
+    safeSave(); closeQuoteAdd(); render();
+  };
+  window.useQuoteToday = function (i) { const q = state.quotes[i]; if (!q) return; state.quotePin = Object.assign({ date: today() }, q); safeSave(); render(); };
+  window.renderQuotes = function () {
+    const cur = quoteOfDay();
+    $('quotesList').innerHTML = state.quotes.map((q, i) => ({ q, i })).reverse().map(({ q, i }) =>
+      `<div class="qcard ${q.text === cur.text ? 'is-today' : ''}"><p class="qc-t" data-hand>“${esc(q.text)}”</p><p class="qc-a pencil" data-hand>— ${esc(q.author)}</p>
+        <div class="qc-actions">${q.text === cur.text ? '<span class="red tiny">today\'s quote</span>' : `<button class="link" onclick="useQuoteToday(${i})">use today</button>`} · <button class="link" onclick="if(confirm('Remove this quote?'))deleteQuote(${i})">remove</button></div></div>`).join('');
+    const c = $('quoteCount'); if (c) c.textContent = state.quotes.length + ' quotes';
+  };
+  /* a new day while the app is still open (phones keep apps running): refresh the date and quote */
+  let lastDay = today();
+  const dayCheck = () => { if (today() !== lastDay) { lastDay = today(); render(); } };
+  setInterval(dayCheck, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) dayCheck(); });
+  window.addEventListener('pageshow', dayCheck);
+
   staticMarks();
   syncPen();
   window.render();

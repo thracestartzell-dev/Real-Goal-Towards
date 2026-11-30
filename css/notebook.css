@@ -997,3 +997,21 @@ input,select,textarea{font-size:max(16px,1em)}
   .shell{min-height:-webkit-fill-available}
 }
 .reset-btn{margin-top:8px;border-color:var(--red);color:var(--red)}
+
+/* V37 — bigger symbols, quotes */
+.swap-art.sym .swap-img img,.mdoodle.swap-art .swap-img img,.elem.swap-art .swap-img img,.hdr-heart .swap-img img,.dow-crown .swap-img img{max-height:none!important}
+.swap-art.sym{overflow:visible}
+.swap-art.sym .swap-img{overflow:visible}
+.swap-art.sym .swap-img .taped{flex:none;max-width:none}
+.q-links{display:flex;justify-content:space-between;gap:10px;margin-top:2px}
+.q-links .pencil-link{font-size:.66em}
+.q-add-big{margin:6px 0 4px}
+.qcard{margin:14px 0;padding-left:12px;border-left:1.6px solid var(--ink)}
+.qcard.is-today{border-left-color:var(--red)}
+.qc-t{font-size:.92em;line-height:1.25}
+.qc-a{font-size:.66em;line-height:1.5}
+.qc-actions{font-size:.6em}
+.qc-actions .link{font-size:1em}
+.q-today{display:flex;align-items:center;gap:8px}
+.q-today input{width:18px;height:18px;accent-color:var(--red)}
+#quoteModal{z-index:255}

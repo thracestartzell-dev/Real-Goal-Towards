@@ -126,7 +126,7 @@
     if (!t) {
       el.className = 'tape-in empty';
       el.innerHTML = `<button class="tape-add pencil" type="button" aria-label="Tape an image into this spot"><span data-hand>+ tape something in</span></button>`;
-      el.querySelector('button').onclick = () => pick(id);
+      el.querySelector('button').onclick = () => (window.GTBank ? window.GTBank.choose(id) : pick(id));
       Hand.scan(el);
       return;
     }
@@ -155,7 +155,7 @@
     document.querySelectorAll('.swap-art[data-slot]').forEach(paintArt);
   }
   /* double-click, or press and hold, any drawing to swap it */
-  function openArt(id) { ensure(); if (state.tapes[id]) openEditor(id); else if (/^(sym-|free-|cov-)/.test(id) && window.GTBank) window.GTBank.choose(id); else pick(id); }
+  function openArt(id) { ensure(); if (state.tapes[id]) openEditor(id); else if (window.GTBank) window.GTBank.choose(id); else pick(id); }
   // delegated, so pictures added later work too
   const artOf = e => { const el = e.target.closest && e.target.closest('.swap-art[data-slot]'); return document.body.classList.contains('arranging') ? null : el; };
   document.addEventListener('dblclick', e => { const el = artOf(e); if (!el) return; e.preventDefault(); try { window.getSelection().removeAllRanges(); } catch (x) {} openArt(el.dataset.slot); });
@@ -200,6 +200,7 @@
     $('tapePreview').className = 'tape-preview style-' + t.style;
     $('tapeRemove').textContent = /^(art-|sym-|cov-)/.test(id) || id === 'cover-bg' ? 'bring back the original' : 'peel it off';
     $('tapeSize').min = id.startsWith('art-') || id.startsWith('sym-') ? 40 : 30;
+    $('tapeSize').max = /^(sym-|cov-)/.test(id) ? 320 : 100;
     $('tapeModal').classList.remove('hidden');
   }
   async function refresh() { if (editing) await paintSlot(editing); }

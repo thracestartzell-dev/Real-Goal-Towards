@@ -17,7 +17,7 @@
     return new Promise((res, rej) => {
       const fr = new FileReader();
       fr.onload = () => { const img = new Image(); img.onload = () => {
-        const k = Math.min(1, 320 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        const k = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
         c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         res(c.toDataURL('image/png'));
@@ -38,7 +38,7 @@
   function grid(clickable) {
     const mine = bank().map(b => `<button class="bk-item" data-bank="${b.id}" title="${esc(b.name)}"><img src="${b.src}" alt="${esc(b.name)}"></button>`).join('');
     const built = BUILTIN.map(n => `<button class="bk-item built" data-built="${n}" title="${n}"><img src="${builtinSrc(n)}" alt="${n}"></button>`).join('');
-    return `<div class="bk-label pencil">my symbols ${bank().length ? '' : '— none yet'}</div><div class="bk-grid">${mine}</div>
+    return `<div class="bk-label pencil">my bank ${bank().length ? '' : '— nothing yet'}</div><div class="bk-grid">${mine}</div>
             <div class="bk-label pencil">the notebook's own</div><div class="bk-grid">${built}</div>`;
   }
   function choose(id) {
@@ -50,10 +50,12 @@
     const id = target; if (!id) return;
     if (!state.tapes) state.tapes = {};
     const old = state.tapes[id] || {};
-    state.tapes[id] = Object.assign({ size: 100, tilt: 0 }, old, { src, style: isBuilt ? 'plain' : (old.style && old.style !== 'plain' ? old.style : 'symbol'), alt: name });
+    const symbolSpot = /^(sym-|cov-|free-)/.test(id);
+    const style = isBuilt ? 'plain' : (old.style && old.style !== 'plain' ? old.style : (symbolSpot ? 'symbol' : 'plain'));
+    state.tapes[id] = Object.assign({ size: symbolSpot || /^art-/.test(id) ? 100 : 70, tilt: 0 }, old, { src, style, alt: name });
     if (!persist()) return;
     $('bankModal').classList.add('hidden');
-    window.GTTapes.paintSlot(id);
+    Promise.resolve(window.GTTapes.paintSlot(id)).then(() => { if (!symbolSpot) window.GTTapes.edit(id); });
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('#bankGrid .bk-item'); if (!b) return;
@@ -74,6 +76,12 @@
   }
   window.bankRemove = id => { if (!confirm('Remove this from your symbol bank? (Anything already on a page stays.)')) return; state.symbolBank = bank().filter(b => b.id !== id); persist(); paintAll(); };
 
+  window.bankSaveCurrent = function () {
+    const id = window.__tapeEditing, t = id && state.tapes && state.tapes[id]; if (!t) return;
+    if (bank().some(x => x.src === t.src)) { alert('Already in your bank.'); return; }
+    bank().push({ id: 'b' + Date.now(), name: t.alt || 'saved', src: t.src }); persist(); paintAll();
+    alert('Saved to your bank.');
+  };
   window.GTBank = { choose };
   const base = window.render;
   window.render = function () { base(); paintAll(); };

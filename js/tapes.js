@@ -157,13 +157,36 @@
   /* double-click, or press and hold, any drawing to swap it */
   function openArt(id) { ensure(); if (state.tapes[id]) openEditor(id); else if (window.GTBank) window.GTBank.choose(id); else pick(id); }
   // delegated, so pictures added later work too
-  const artOf = e => { const el = e.target.closest && e.target.closest('.swap-art[data-slot]'); return document.body.classList.contains('arranging') ? null : el; };
+  const artOf = e => {
+    if (document.body.classList.contains('arranging') || !e.target.closest) return null;
+    if (e.target.closest('button, input, textarea, select, label, a, .modal, .nav')) { const own = e.target.closest('.swap-art[data-slot]'); return own && own.contains(e.target) && !e.target.closest('.check, .tape-add') ? own : null; }
+    let el = e.target.closest('.swap-art[data-slot]');
+    if (el) return el;
+    // text can sit on top of a picture (e.g. the dancers in the effort box): find the picture under the finger
+    let best = null, area = Infinity;
+    document.querySelectorAll('.page.active .swap-art[data-slot], .top .swap-art[data-slot]').forEach(n => {
+      const r = n.getBoundingClientRect();
+      if (!r.width || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      if (r.width * r.height < area) { area = r.width * r.height; best = n; }
+    });
+    return best;
+  };
   document.addEventListener('dblclick', e => { const el = artOf(e); if (!el) return; e.preventDefault(); try { window.getSelection().removeAllRanges(); } catch (x) {} openArt(el.dataset.slot); });
   document.addEventListener('mousedown', e => { if (e.detail > 1 && artOf(e)) e.preventDefault(); });
   let lp = null;
-  document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const el = artOf(e); if (!el) return; const sx = e.clientX, sy = e.clientY; lp = { t: setTimeout(() => { lp = null; openArt(el.dataset.slot); }, 600), sx, sy }; });
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const el = artOf(e); if (!el) return; const sx = e.clientX, sy = e.clientY; lp = { t: setTimeout(() => { lp = null; lpFired = Date.now(); openArt(el.dataset.slot); }, 600), sx, sy }; });
+  // lifting the finger after a long press must not also tap whatever just opened under it
+  let lpFired = 0;
+  document.addEventListener('click', e => { if (Date.now() - lpFired < 800) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('touchend', e => { if (Date.now() - lpFired < 800) e.preventDefault(); }, { passive: false, capture: true });
   const cancelLp = e => { if (!lp) return; if (e.type === 'pointermove' && Math.hypot(e.clientX - lp.sx, e.clientY - lp.sy) < 10) return; clearTimeout(lp.t); lp = null; };
-  ['pointerup', 'pointercancel', 'pointermove'].forEach(ev => document.addEventListener(ev, cancelLp));
+  // iPhone: a hold on text (e.g. over the dancers) can fire pointercancel for text selection,
+  // so only a real finger move or lift ends the hold
+  ['pointerup', 'pointermove'].forEach(ev => document.addEventListener(ev, cancelLp));
+  document.addEventListener('touchmove', e => { const t = e.touches[0]; if (lp && t && Math.hypot(t.clientX - lp.sx, t.clientY - lp.sy) >= 10) { clearTimeout(lp.t); lp = null; } }, { passive: true });
+  document.addEventListener('touchend', () => { if (lp) { clearTimeout(lp.t); lp = null; } }, { passive: true });
+  // no text selection or callout popping up while holding a picture that has text over it
+  document.addEventListener('selectstart', e => { if (lp) e.preventDefault(); });
   try {
     if (!localStorage.getItem('gt_swaphint')) {
       const tip = document.createElement('div'); tip.className = 'swap-hint';
@@ -200,7 +223,7 @@
     $('tapePreview').className = 'tape-preview style-' + t.style;
     $('tapeRemove').textContent = /^(art-|sym-|cov-)/.test(id) || id === 'cover-bg' ? 'bring back the original' : 'peel it off';
     $('tapeSize').min = id.startsWith('art-') || id.startsWith('sym-') ? 40 : 30;
-    $('tapeSize').max = /^(sym-|cov-)/.test(id) ? 320 : 100;
+    $('tapeSize').max = /^(sym-|cov-|art-|free-)/.test(id) ? 300 : 100;
     $('tapeModal').classList.remove('hidden');
   }
   async function refresh() { if (editing) await paintSlot(editing); }

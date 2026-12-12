@@ -166,6 +166,7 @@ WEEK 2
     const T = ensureTraining(), now = new Date(), day = T.plan.weeks[weekIndex(T, now)][now.getDay()];
     return { title: day ? day.title : 'Rest', rest: isRest(day) };
   };
+  const paintNew = box => { if (window.GTTapes) box.querySelectorAll('[data-slot]').forEach(n => window.GTTapes.paintSlot(n.dataset.slot)); if (window.GTEdit && GTEdit.apply) try { GTEdit.apply(); } catch (e) {} };
   const SIL = ['lifter', 'dumbbell', 'shaker', 'runner', 'kettlebell'];
   function renderTraining() {
     const host = $('trainHost'); if (!host) return;
@@ -209,7 +210,7 @@ WEEK 2
     $('planText').value = draft != null ? draft : planToText(T.plan);
     if (wasOpen) { host.querySelector('.plan-edit').open = true; $('planMsg').textContent = msg; }
     const sil = $('trainSil');
-    if (sil && !sil.children.length) sil.innerHTML = SIL.map((n, i) => `<span class="sil sil-${n}">${Sticker.silhouette(n)}</span>`).join('');
+    if (sil && !sil.children.length) { sil.innerHTML = SIL.map((n, i) => `<span class="sil sil-${n} swap-art sym" data-slot="sym-train-${n}" data-ekey="training:sil${i ? ':' + (i + 1) : ''}">${Sticker.silhouette(n)}</span>`).join(''); paintNew(sil); }
   }
 
   /* ================= SKILL OF THE MONTH ================= */
@@ -312,7 +313,7 @@ WEEK 2
       <ul class="wish">${S.wishlist.map((w, i) => `<li><span data-hand>${esc(w)}</span> <button class="x" aria-label="Remove ${esc(w)}" onclick="skillUnwish(${i})">×</button></li>`).join('')}</ul>
       <div class="row"><input id="wishIn" class="wish-in" placeholder="add one…" onkeydown="if(event.key==='Enter')skillWish()"><button class="outline" onclick="skillWish()">add</button></div>`;
     host.innerHTML = html;
-    const ws = $('skillDeco'); if (ws && !ws.children.length) ws.innerHTML = ['cube', 'crane', 'ball', 'knot', 'notes'].map((n, i) => `<span class="sk-deco d${i}">${Sticker.doodle(n, 'deco' + i, 46, ['#8f1d16', 'var(--ink)', '#c9621f', '#5b6f80', '#22408f'][i], 3.2)}</span>`).join('');
+    const ws = $('skillDeco'); if (ws && !ws.children.length) { ws.innerHTML = ['cube', 'crane', 'ball', 'knot', 'notes'].map((n, i) => `<span class="sk-deco d${i} swap-art sym" data-slot="sym-skill-${n}" data-ekey="skills:sk-deco${i ? ':' + (i + 1) : ''}">${Sticker.doodle(n, 'deco' + i, 46, ['#8f1d16', 'var(--ink)', '#c9621f', '#5b6f80', '#22408f'][i], 3.2)}</span>`).join(''); paintNew(ws); }
   }
 
   /* ================= TODAY: show both ================= */

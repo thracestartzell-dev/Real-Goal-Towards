@@ -36,6 +36,7 @@ C. INSTALL ON THE IPHONE
 FROM THEN ON
 - Use the phone as your main notebook. The laptop and phone don't sync; move data with export/import.
 - Back up monthly (the app reminds you): back pages → export backup → Save to Files.
-- Getting a new version later: upload the changed files to the same GitHub repository
-  (Add file → Upload files, replace them). The app updates itself the next time it's opened online;
-  if you don't see it, close the app fully and open it again.
+- Getting a new version later: upload EVERYTHING in the new folder to the same GitHub repository
+  (Add file → Upload files → drag in all files and the css, js, img folders → Commit changes).
+  Wait for the green check in the Actions tab, open the app on your phone, go to back pages → app version,
+  and tap "update now". The version number shown there should match the new version.

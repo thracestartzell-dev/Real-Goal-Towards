@@ -1015,3 +1015,13 @@ input,select,textarea{font-size:max(16px,1em)}
 .q-today{display:flex;align-items:center;gap:8px}
 .q-today input{width:18px;height:18px;accent-color:var(--red)}
 #quoteModal{z-index:255}
+
+/* V38 — every swapped picture may grow past its spot */
+.swap-art.swapped{overflow:visible}
+.swap-art.swapped .swap-img{overflow:visible;display:flex;justify-content:center}
+.swap-art.swapped .swap-img .taped{flex:none;max-width:none}
+
+/* V39 — the effort text sits over the dancers: holding there must reach the picture, not select text */
+.effort-flow,.effort-flow *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.effort-flow .dancers{position:relative;z-index:2}
+.sil.swap-art.swapped,.sk-deco.swap-art.swapped{filter:none}

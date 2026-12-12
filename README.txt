@@ -1,9 +1,9 @@
-GOAL TOWARDS — V37
+GOAL TOWARDS — V38
 ==================
 
 OPEN IT ON YOUR LAPTOP
 1. Right-click the ZIP → Extract All → Extract.
-2. Open the folder "goal-towards-v37" and double-click index.html (Edge or Chrome).
+2. Open the folder "goal-towards-v38" and double-click index.html (Edge or Chrome).
    Your notebook from V34 moves over to the new storage by itself the first time.
    (After that, older versions in the same browser will open empty — use V35 from now on.)
 
@@ -29,6 +29,13 @@ WHAT'S IN THE FOLDER
   js/bank.js             the symbol bank
   js/edit.js             arrange mode (move / resize / hide / add) and cover editing
   js/care.js             perfect-day crown + backup reminders
+
+V38 — updates that actually arrive
+- Every file now carries the version number, and the app always downloads fresh copies when online,
+  so the phone can never mix a new page with old code (that's why V37's buttons did nothing on the phone).
+- Back pages → "app version" shows which version you're running, with an "update now" button.
+- The dancers (and any picture with text on top of it) can be swapped by double-click / press and hold.
+- Sizes are consistent: symbols, drawings and cover pieces go up to 300%; tape-in photos up to full width.
 
 V37
 - Image bank (was "symbol bank") works everywhere: tape-in spots, drawings and photos open the same
@@ -58,7 +65,7 @@ GOAL TOWARDS — V34
 
 HOW TO OPEN IT (Windows)
 1. Right-click the ZIP, choose "Extract All…", then "Extract".
-2. Open the folder "goal-towards-v37" and double-click index.html (Edge or Chrome).
+2. Open the folder "goal-towards-v38" and double-click index.html (Edge or Chrome).
 3. Be online the first time so the handwriting, marker and typewriter fonts download.
 
 YOUR DATA
@@ -225,3 +232,5 @@ V34 — symbol bank
   in arrange mode → a chooser opens with your bank plus the notebook's own doodles. One tap places it.
   Already swapped? The editor has "from my bank" to switch again.
 - New look "as is" keeps an image exactly as it is (good for PNGs that are already transparent).
+
+V39 — the dancers (Today), lightning bolt (Tracker), every side symbol on Train and Skills, and the small psychedelic sticker on Journal can now be swapped and resized like everything else. Press-and-hold on a picture that has text over it now works on iPhone.

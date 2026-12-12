@@ -7,7 +7,8 @@
 (function () {
   'use strict';
   const KEY = 'fieldnotes_v1', DB = 'goal-towards', STORE = 'notebook';
-  const me = document.currentScript, files = (me.dataset.load || '').split(/\s+/).filter(Boolean);
+  const me = document.currentScript, files = (me.dataset.load || '').split(/\s+/).filter(Boolean), VERSION = me.dataset.version || '';
+  window.GT_VERSION = VERSION;
   const proto = Storage.prototype, getItem = proto.getItem, setItem = proto.setItem, removeItem = proto.removeItem;
   let current = null, db = null, writing = Promise.resolve(), failedOnce = false;
 
@@ -36,7 +37,7 @@
     (function next() {
       if (i >= files.length) return;
       const s = document.createElement('script');
-      s.src = 'js/' + files[i++]; s.onload = next;
+      s.src = 'js/' + files[i++] + (VERSION ? '?v=' + VERSION : ''); s.onload = next;
       s.onerror = () => { console.error('Could not load ' + s.src); next(); };
       document.body.appendChild(s);
     })();

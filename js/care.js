@@ -98,7 +98,17 @@
     alert('Done. Day one, level 1.');
   };
 
+  window.forceUpdate = async function () {
+    try {
+      if (window.GTStore) await window.GTStore.flush();
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update().catch(() => {}))); }
+      if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('goal-towards')).map(k => caches.delete(k))); }
+    } catch (e) {}
+    location.replace(location.pathname + '?fresh=' + Date.now());
+  };
+  const paintVersion = () => { const v = document.getElementById('appVersion'); if (v) v.textContent = window.GT_VERSION || '?'; };
+
   const base = window.render;
-  window.render = function () { base(); paintBackup(); checkPerfect(); };
+  window.render = function () { base(); paintBackup(); checkPerfect(); paintVersion(); };
   window.render();
 })();
